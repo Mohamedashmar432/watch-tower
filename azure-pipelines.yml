@@ -1,0 +1,96 @@
+trigger: none
+
+parameters:
+- name: deployTarget
+  displayName: "Select Deployment Target"
+  type: string
+  default: tb-synthmonitor-app
+  values:
+    - tb-synthmonitor-app
+    - tb-synthmonitor-worker
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  azureSubscription: 'synthmonitor-service-connection'
+  acrName: 'tbsyntheticmonitor'
+  resourceGroup: 'devops'
+
+  # Image repos
+  imageNameApp1: 'synthmonitor-app'
+  imageNameApp2: 'synthmonitor-worker'
+
+  # Container Apps
+  containerApp1: 'tb-synthmonitor-app'
+  containerApp2: 'tb-synthmonitor-worker'
+
+  # Paths
+  dockerfileApp1: 'Synthetic-application-monitoring/dockerfile'
+  contextApp1: 'Synthetic-application-monitoring'
+
+  dockerfileApp2: 'multi-region-workers/Dockerfile'   
+  contextApp2: 'multi-region-workers'          
+
+steps:
+
+# ============================
+# APP 1 DEPLOYMENT
+# ============================
+- task: AzureCLI@2
+  displayName: "Build & Deploy → Container App 1"
+  condition: eq('${{ parameters.deployTarget }}', 'tb-synthmonitor-app')
+  inputs:
+    azureSubscription: $(azureSubscription)
+    scriptType: bash
+    scriptLocation: inlineScript
+    inlineScript: |
+
+      echo "=== BUILDING IMAGE FOR APP 1 ==="
+
+      az acr build \
+        --registry $(acrName) \
+        --image $(imageNameApp1):$(Build.BuildId) \
+        --image $(imageNameApp1):latest \
+        --file $(dockerfileApp1) \
+        $(contextApp1)
+
+      echo "=== DEPLOYING TO CONTAINER APP 1 ==="
+
+      az containerapp update \
+        --name $(containerApp1) \
+        --resource-group $(resourceGroup) \
+        --image $(acrName).azurecr.io/$(imageNameApp1):$(Build.BuildId)
+
+      echo "=== DONE: APP 1 DEPLOYED ==="
+
+
+# ============================
+# APP 2 DEPLOYMENT
+# ============================
+- task: AzureCLI@2
+  displayName: "Build & Deploy → Container App 2"
+  condition: eq('${{ parameters.deployTarget }}', 'tb-synthmonitor-worker')
+  inputs:
+    azureSubscription: $(azureSubscription)
+    scriptType: bash
+    scriptLocation: inlineScript
+    inlineScript: |
+
+      echo "=== BUILDING IMAGE FOR APP 2 ==="
+
+      az acr build \
+        --registry $(acrName) \
+        --image $(imageNameApp2):$(Build.BuildId) \
+        --image $(imageNameApp2):latest \
+        --file $(dockerfileApp2) \
+        $(contextApp2)
+
+      echo "=== DEPLOYING TO CONTAINER APP 2 ==="
+
+      az containerapp update \
+        --name $(containerApp2) \
+        --resource-group $(resourceGroup) \
+        --image $(acrName).azurecr.io/$(imageNameApp2):$(Build.BuildId)
+
+      echo "=== DONE: APP 2 DEPLOYED ==="

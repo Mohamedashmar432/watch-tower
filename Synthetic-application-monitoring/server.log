@@ -1,0 +1,20 @@
+(node:45284) [MONGOOSE] Warning: Duplicate schema index on {"flowId":1} found. This is often due to declaring an index using both "index: true" and "schema.index()". Please remove the duplicate index definition.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[MongoDB] Connected successfully to: mongodb+srv://***@project-1.qackdtt.mongodb.net/?appName=project-1
+[Server] MongoDB connected successfully
+[MinIO] Initializing MinIO connection...
+[MinIO] Endpoint: localhost:9000
+[MinIO] Bucket: synthetic-screenshots
+[MinIO] ✓ Bucket 'synthetic-screenshots' already exists
+[BrowserPool] All browsers closed
+C:\Users\MohamedAshmar\playground\synthetic monitor extension\Synthetic-application-monitoring\server\static.ts:6
+  const distPath = path.resolve(__dirname, "public");
+                                ^
+
+
+ReferenceError: __dirname is not defined
+    at serveStatic (C:\Users\MohamedAshmar\playground\synthetic monitor extension\Synthetic-application-monitoring\server\static.ts:6:33)
+    at <anonymous> (C:\Users\MohamedAshmar\playground\synthetic monitor extension\Synthetic-application-monitoring\server\index.ts:99:5)
+    at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+
+Node.js v22.20.0

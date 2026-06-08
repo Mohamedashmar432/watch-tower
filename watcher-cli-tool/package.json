@@ -1,0 +1,28 @@
+{
+  "name": "synthmon-watcher",
+  "version": "0.1.0",
+  "description": "SynthMon Watcher – auto-discovers and monitors cron jobs on remote machines",
+  "type": "module",
+  "bin": {
+    "watcher": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "scripts": {
+    "build": "tsc && node bundle.mjs",
+    "bundle": "node bundle.mjs",
+    "dev": "tsc --watch",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "commander": "^12.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.5.0"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": ["monitoring", "cron", "heartbeat", "synthmon"]
+}

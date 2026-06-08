@@ -1,0 +1,1 @@
+﻿# SynthMon Azure Deployment Guide
